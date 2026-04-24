@@ -1,0 +1,37 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: kubern
+spec:
+  replicas: 2  # Number of pods
+  selector:
+    matchLabels:
+      app: kubern
+  template:
+    metadata:
+      labels:
+        app: kubern
+    spec:
+      containers:
+      - name: kubern
+        image: kubern:latest
+        imagePullPolicy: Never  # Tell Kubernetes not to pull from a registry
+        # image: mt2485/kubern:latest
+        # just put the link here, if want to pull from dockerhub or other registry
+        resources:
+          limits:
+            memory: "64Mi"
+            cpu: "200m"
+        ports:
+        - containerPort: 5000
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: kubern
+spec:
+  selector:
+    app: kubern
+  ports:
+  - port: 8080
+    targetPort: 5000
